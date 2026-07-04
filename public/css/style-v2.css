@@ -1,0 +1,216 @@
+/* Import Font: Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* --- CONFIG GLOBAL --- */
+    --bg-body: #ffffff;
+    --text-dark: #2d3436;
+    --text-muted: #636e72;
+    --card-radius: 20px;
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+
+    /* --- WARNA LOGIN (UNGU SULTAN) --- */
+    --login-gradient: linear-gradient(to right, #512da8, #673ab7);
+    --login-btn-color: #512da8;
+    
+    /* --- WARNA DASHBOARD (HIJAU CASHAPP) --- */
+    --dash-gradient: linear-gradient(135deg, #00b894 0%, #0984e3 100%);
+    --dash-primary: #00d2d3;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    margin: 0; padding: 0;
+}
+
+/* =========================================
+   1. LOGIN & REGISTER
+   ========================================= */
+.split-container {
+    background-color: #fff; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    position: relative; overflow: hidden; width: 900px; max-width: 90%; min-height: 600px;
+    display: flex; margin: 50px auto;
+}
+.form-panel {
+    flex: 1; padding: 50px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #fff;
+}
+.gradient-panel {
+    flex: 1; background: var(--login-gradient); color: #fff; padding: 50px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    border-top-left-radius: 120px; border-bottom-left-radius: 120px; position: relative; z-index: 10;
+}
+.gradient-panel.left-side { border-radius: 0; border-top-right-radius: 120px; border-bottom-right-radius: 120px; }
+.gradient-panel h1 { color: #fff; margin-bottom: 10px; font-weight: 800; }
+.form-panel h1 { font-weight: 800; color: #2d3436; margin-bottom: 10px; }
+p.subtitle { font-size: 14px; margin-bottom: 30px; opacity: 0.9; line-height: 1.6; }
+
+/* Input & Buttons Login */
+.form-control {
+    background-color: #f7f9fc; border: 2px solid transparent; padding: 15px 20px;
+    margin: 10px 0; width: 100%; border-radius: 50px; font-size: 14px; transition: all 0.3s;
+}
+.form-control:focus { background-color: #fff; border-color: #673ab7; box-shadow: 0 5px 15px rgba(103, 58, 183, 0.2); }
+
+.btn-solid-purple {
+    border-radius: 50px; border: none; background: var(--login-btn-color); color: #fff; 
+    font-size: 13px; font-weight: 700; padding: 15px 50px; letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.3s ease; margin-top: 20px; cursor: pointer; box-shadow: 0 10px 20px -5px rgba(81, 45, 168, 0.4);
+}
+.btn-solid-purple:hover { transform: translateY(-3px); background-color: #673ab7; box-shadow: 0 15px 25px -5px rgba(81, 45, 168, 0.6); }
+
+.btn-outline-white {
+    border-radius: 50px; border: 2px solid #fff; background: transparent; color: #fff;
+    font-size: 13px; font-weight: 700; padding: 12px 45px; letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.3s; text-decoration: none; margin-top: 20px; display: inline-block;
+}
+.btn-outline-white:hover { background: #fff; color: #512da8; }
+
+.social-container { margin: 15px 0; }
+.social {
+    border: 1px solid #ddd; border-radius: 50%; display: inline-flex; justify-content: center; align-items: center;
+    margin: 0 5px; height: 45px; width: 45px; color: #333; text-decoration: none; transition: 0.3s; font-size: 18px;
+}
+.social:hover { border-color: #512da8; color: #512da8; background: #fff; transform: scale(1.1); }
+
+
+/* =========================================
+   2. DASHBOARD & GLOBAL COMPONENTS
+   ========================================= */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+    box-shadow: none; border-bottom: 1px solid #f1f2f6; padding: 15px 0;
+}
+.navbar-brand img { height: 60px; width: auto; object-fit: contain; transition: transform 0.3s; }
+.navbar-brand:hover img { transform: scale(1.05); }
+
+.main-content { margin-top: 100px; margin-bottom: 50px; }
+
+/* Kartu Saldo & Info */
+.saldo-box {
+    background: var(--dash-gradient); color: #fff; border-radius: var(--card-radius); padding: 30px;
+    box-shadow: 0 15px 30px -5px rgba(9, 132, 227, 0.4); position: relative; overflow: hidden; min-height: 140px;
+    display: flex; flex-direction: column; justify-content: center; transition: transform 0.3s ease;
+}
+.saldo-box:hover { transform: translateY(-3px); }
+.saldo-box p { color: rgba(255,255,255,0.9); margin-bottom: 5px; font-weight: 500; }
+.saldo-amount { font-size: 2.8rem; font-weight: 700; text-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.saldo-icon-bg { background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); padding: 15px; border-radius: 50%; }
+
+.card { border: none; border-radius: var(--card-radius); background: #fff; box-shadow: var(--card-shadow); transition: all 0.3s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+
+.icon-circle {
+    width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 15px;
+}
+.bg-income { background: #dff9fb; color: #00b894; }
+.bg-expense { background: #ffcccc; color: #d63031; }
+
+/* Tombol Aksi */
+.btn-action {
+    border: none; border-radius: 15px; padding: 15px 20px; font-weight: 600; font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: flex-start; transition: all 0.2s; color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.btn-action i { margin-right: 12px; font-size: 1.1rem; }
+.btn-action-income { background: linear-gradient(45deg, #00b894, #00cec9); }
+.btn-action-income:hover { transform: scale(1.02); color: #fff; }
+.btn-action-expense { background: linear-gradient(45deg, #ff7675, #d63031); }
+.btn-action-expense:hover { transform: scale(1.02); color: #fff; }
+.btn-action-history { background: #fff; color: #2d3436; border: 2px solid #f1f2f6; box-shadow: none; }
+.btn-action-history:hover { background: #f1f2f6; color: #0984e3; }
+.btn-action-settings { background: linear-gradient(45deg, #a55eea, #8854d0); color: #fff; }
+.btn-action-settings:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(136, 84, 208, 0.4); color: #fff; }
+
+/* Navigasi Profil */
+.btn-nav-icon {
+    width: 42px; height: 42px; border-radius: 50%; background: #f1f2f6; color: #636e72;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s; text-decoration: none;
+}
+.btn-nav-icon:hover { background: #e3f2fd; color: #00d2d3; transform: rotate(90deg); }
+
+.nav-profile-btn {
+    display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #f1f2f6;
+    padding: 6px 15px 6px 6px; border-radius: 50px; text-decoration: none; transition: all 0.3s ease;
+}
+.nav-profile-btn:hover { background: #f8f9fa; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transform: translateY(-1px); }
+.nav-profile-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e6ea; }
+.nav-profile-name { font-weight: 700; font-size: 0.9rem; color: #2d3436; }
+.nav-profile-role { display: block; font-size: 0.7rem; color: #b2bec3; font-weight: 500; line-height: 1; }
+
+/* Animasi & Splash */
+#splash-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; z-index: 99999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease;
+}
+.splash-logo { width: 120px; margin-bottom: 20px; }
+.hidden { opacity: 0; visibility: hidden; }
+.animate-enter { animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; transform: translateY(20px); }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Tab Kategori (Modal Settings) */
+.nav-tabs { border-bottom: 2px solid #f1f2f6; }
+.nav-tabs .nav-link { border: none; color: #b2bec3; background: transparent; transition: all 0.3s ease; }
+.nav-tabs .nav-link:hover { background-color: #f8f9fa; color: #636e72; }
+#income-tab.active { background-color: #dff9fb; color: #00b894 !important; border-bottom: 3px solid #00b894; }
+#expense-tab.active { background-color: #ffecec; color: #d63031 !important; border-bottom: 3px solid #d63031; }
+
+
+/* =========================================
+   3. HALAMAN HISTORY (DIPINDAH KESINI)
+   ========================================= */
+
+.page-header { margin-top: 100px; margin-bottom: 30px; }
+.page-title { font-weight: 700; color: #2d3436; margin-bottom: 5px; }
+.page-subtitle { color: #b2bec3; font-weight: 400; }
+
+/* Container Tabel History */
+.history-card {
+    background: #ffffff; border-radius: 20px; box-shadow: var(--card-shadow); border: none; overflow: hidden;
+}
+
+/* Tabel Spesial History */
+.table-history { margin-bottom: 0; width: 100%; border-collapse: collapse; }
+.table-history thead th {
+    background-color: #fcfcfc; border-bottom: 2px solid #f1f2f6; color: #b2bec3;
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 20px 25px;
+}
+.table-history tbody td {
+    padding: 20px 25px; vertical-align: middle; border-bottom: 1px solid #f8f9fa; color: #2d3436;
+}
+.table-history tbody tr:hover { background-color: #faffff; }
+
+/* Komponen Kecil Tabel */
+.date-day { font-weight: 700; font-size: 0.95rem; }
+.date-full { font-size: 0.8rem; color: #b2bec3; margin-top: 2px; }
+.cat-badge { display: inline-block; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; }
+.cat-income { background: #e0f9f4; color: #00b894; }
+.cat-expense { background: #ffecec; color: #ff7675; }
+.amount-text { font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+.text-plus { color: #00b894; }
+.text-min { color: #d63031; }
+
+/* Tombol Aksi Bulat */
+.btn-circle {
+    width: 38px; height: 38px; border-radius: 50%; display: inline-flex; justify-content: center; align-items: center;
+    border: none; transition: 0.2s; margin-left: 5px; background: #f1f2f6; color: #636e72;
+}
+.btn-circle:hover { transform: scale(1.1); }
+.btn-edit:hover { background: #e3f2fd; color: #0984e3; }
+.btn-delete:hover { background: #ffecec; color: #d63031; }
+
+/* Filter Button */
+.btn-filter {
+    background: #ffffff; border: 1px solid #dfe6e9; color: #636e72; padding: 10px 20px; border-radius: 12px; font-weight: 600; transition: 0.2s;
+}
+.btn-filter:hover { border-color: #00d2d3; color: #00d2d3; background: #f0fffc; }
+
+/* Responsif */
+@media (max-width: 768px) {
+    .split-container { flex-direction: column; height: auto; min-height: auto; width: 100%; border-radius: 20px; margin: 20px auto; }
+    .gradient-panel { border-radius: 0; padding: 40px 20px; }
+    .gradient-panel.left-side { border-radius: 0; order: -1; }
+    .split-container.login-mode { flex-direction: column-reverse; }
+}
